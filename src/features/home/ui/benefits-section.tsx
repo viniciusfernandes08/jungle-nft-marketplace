@@ -1,8 +1,7 @@
 import { useState } from "react";
 import { useAnnounce } from "@/components/announcer-context";
-import { BENEFITS } from "@/features/home/ui/contants/benefits";
-
-const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+import { BENEFITS } from "@/features/home/ui/constants/benefits";
+import { EMAILREGEX } from "@/features/home/ui/constants/email-regex";
 
 export function BenefitsSection() {
   const announce = useAnnounce();
@@ -10,13 +9,13 @@ export function BenefitsSection() {
 
   function submit(formData: FormData) {
     const email = String(formData.get("email") ?? "").trim();
-    if (!EMAIL.test(email)) return setError("Informe um e-mail válido.");
+    if (!EMAILREGEX.test(email)) return setError("Informe um e-mail válido.");
     setError(undefined);
     announce("A inscrição na newsletter não está disponível nesta versão.");
   }
 
   return (
-    <section aria-label="Benefícios e newsletter" className="mx-auto w-full max-w-[1200px] px-4 sm:px-6 xl:px-0">
+    <section aria-label="Benefícios e newsletter" className="mx-auto w-full max-w-300 px-4 sm:px-6 xl:px-0">
       <div className="grid gap-8 bg-card p-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-primary/30">
         {BENEFITS.map((b) => (
           <div key={b.title} className="flex flex-col gap-3 lg:px-6">

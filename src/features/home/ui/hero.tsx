@@ -13,7 +13,7 @@ export function Hero() {
   const active = slides[index];
 
   return (
-    <section aria-labelledby="hero-titulo" className="mx-auto w-full max-w-[1200px] px-4 py-6 sm:px-6 lg:py-10 xl:px-0">
+    <section aria-labelledby="hero-titulo" className="mx-auto w-full max-w-300 px-4 py-6 sm:px-6 lg:py-10 xl:px-0">
       <div className="relative grid grid-cols-[1fr_auto] items-center gap-4 overflow-hidden rounded-lg bg-card p-5 lg:grid-cols-[1fr_380px] lg:gap-10 lg:overflow-visible lg:bg-transparent lg:p-0 lg:pl-8">
         <div className="relative z-10 flex flex-col gap-4 lg:gap-5">
           <p className="text-small font-medium">Bem-vindo à Kurio</p>
@@ -21,7 +21,7 @@ export function Hero() {
             <span className="lg:hidden">Seja dono da cultura digital</span>
             <span className="hidden lg:inline">Seja dono do futuro da arte digital</span>
           </h1>
-          <p className="max-w-[28rem] text-small text-muted-foreground">
+          <p className="max-w-md text-small text-muted-foreground">
             <span className="lg:hidden">Descubra NFTs selecionados de criadores do mundo todo.</span>
             <span className="hidden lg:inline">
               Descubra NFTs selecionados de criadores emergentes e consagrados. Colecione arte digital

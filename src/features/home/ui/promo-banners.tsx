@@ -6,7 +6,7 @@ const cta = "inline-flex w-fit items-center gap-2 rounded-lg bg-primary px-4 py-
 
 export function PromoBanners() {
   return (
-    <section aria-label="Destaques da Kurio" className="mx-auto grid w-full max-w-[1200px] gap-6 px-4 py-8 sm:px-6 lg:grid-cols-2 xl:px-0">
+    <section aria-label="Destaques da Kurio" className="mx-auto grid w-full max-w-300 gap-6 px-4 py-8 sm:px-6 lg:grid-cols-2 xl:px-0">
       <article className="grid grid-cols-[minmax(0,1fr)_1.2fr] overflow-hidden rounded-lg bg-card">
         <img src={nftImages.emerald} alt="" width={288} height={252} loading="lazy" decoding="async" className="size-full object-cover" />
         <div className="flex flex-col items-end justify-center gap-3 p-5 text-right">
