@@ -1,4 +1,7 @@
-import { makeLogin, makeLogout, makeRegister, makeRestoreSession } from "@/features/auth/application/auth-use-cases";
+import { makeLoginUseCase } from "@/features/auth/application/usecases/make-login";
+import { makeLogoutUseCase } from "@/features/auth/application/usecases/make-logout";
+import { makeRegisterUseCase } from "@/features/auth/application/usecases/make-register";
+import { makeRestoreSessionUseCase } from "@/features/auth/application/usecases/make-restore-session";
 import { createHttpAuthRepository } from "@/features/auth/infra/http-auth-repository";
 import { createLocalTokenStore } from "@/features/auth/infra/local-token-store";
 import {
@@ -72,8 +75,8 @@ const walletConnectionRepository = createHttpWalletConnectionRepository(http);
 const mergeGuestCart = makeMergeGuestCart(guestCart, accountCart);
 const realtime = createSocketIoRealtimeGateway();
 
-const login = makeLogin(authRepository, tokenStore);
-const register = makeRegister(authRepository, tokenStore);
+const login = makeLoginUseCase(authRepository, tokenStore);
+const register = makeRegisterUseCase(authRepository, tokenStore);
 
 const withGuestCartMerge = <I,>(authenticate: (input: I) => ReturnType<typeof login>) =>
   async (input: I) => {
@@ -87,8 +90,8 @@ export const container = {
     tokens: tokenStore,
     register: withGuestCartMerge(register),
     login: withGuestCartMerge(login),
-    logout: makeLogout(authRepository, tokenStore),
-    restoreSession: makeRestoreSession(authRepository, tokenStore),
+    logout: makeLogoutUseCase(authRepository, tokenStore),
+    restoreSession: makeRestoreSessionUseCase(authRepository, tokenStore),
   },
   nfts: {
     list: makeListNfts(nftRepository),
