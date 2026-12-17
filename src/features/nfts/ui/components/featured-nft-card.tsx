@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Skeleton } from "@/components/ui/skeleton";
+import { Skeleton } from "@/shared/ui/components/Skeleton";
 import { FEATURED_QUERY } from "../featured";
 import { useNftList } from "../hooks/use-nft-list";
 

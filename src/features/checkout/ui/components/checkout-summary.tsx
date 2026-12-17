@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Skeleton } from "@/components/ui/skeleton";
+import { Skeleton } from "@/shared/ui/components/Skeleton";
 import { errorMessage } from "@/lib/error-message";
 import { compareEth, formatEth } from "@/shared/domain/eth";
 import type { Quote } from "@/features/cart/domain/quote";

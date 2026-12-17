@@ -1,4 +1,4 @@
-import { Skeleton } from "@/components/ui/skeleton";
+import { Skeleton } from "@/shared/ui/components/Skeleton";
 import type { NftSort } from "../../domain/nft-query";
 import type { FacetItem, NftFacets } from "../../domain/nft-repository";
 import type { CatalogSearch } from "../catalog-search";

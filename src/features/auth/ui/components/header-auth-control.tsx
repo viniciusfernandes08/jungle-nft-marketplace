@@ -1,6 +1,6 @@
 import { Link, useLocation } from "@tanstack/react-router";
 import { Icon } from "@/components/icon";
-import { Skeleton } from "@/components/ui/skeleton";
+import { Skeleton } from "@/shared/ui/components/Skeleton";
 import { useLogout } from "../hooks/use-auth-mutations";
 import { useSession } from "../hooks/use-session";
 

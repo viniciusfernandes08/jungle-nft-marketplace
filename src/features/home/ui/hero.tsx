@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { Icon } from "@/components/icon";
-import { Skeleton } from "@/components/ui/skeleton";
+import { Skeleton } from "@/shared/ui/components/Skeleton";
 import { cn } from "@/lib/utils";
 import { FEATURED_QUERY } from "@/features/nfts/ui/featured";
 import { useNftList } from "@/features/nfts/ui/hooks/use-nft-list";

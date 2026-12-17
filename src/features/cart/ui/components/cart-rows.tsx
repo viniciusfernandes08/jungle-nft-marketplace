@@ -1,5 +1,5 @@
 import { Icon } from "@/components/icon";
-import { Skeleton } from "@/components/ui/skeleton";
+import { Skeleton } from "@/shared/ui/components/Skeleton";
 import { QuantityStepper } from "@/features/nfts/ui/components/detail/quantity-stepper";
 import { MAX_QUANTITY_PER_ORDER } from "@/features/nfts/domain/nft-rules";
 import { formatEth, mulEthByInt } from "@/shared/domain/eth";

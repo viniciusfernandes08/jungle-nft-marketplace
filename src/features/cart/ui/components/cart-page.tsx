@@ -1,6 +1,6 @@
 import { Link, useCanGoBack, useNavigate, useRouter } from "@tanstack/react-router";
 import { Icon } from "@/components/icon";
-import { Skeleton } from "@/components/ui/skeleton";
+import { Skeleton } from "@/shared/ui/components/Skeleton";
 import { errorMessage } from "@/lib/error-message";
 import type { CartItem } from "../../domain/cart";
 import { useCartQuote } from "../hooks/use-cart-quote";

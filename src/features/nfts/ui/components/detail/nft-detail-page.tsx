@@ -2,7 +2,7 @@ import { Link, useCanGoBack, useNavigate, useRouter } from "@tanstack/react-rout
 import { useState } from "react";
 import { useAnnounce } from "@/components/announcer-context";
 import { Icon } from "@/components/icon";
-import { Skeleton } from "@/components/ui/skeleton";
+import { Skeleton } from "@/shared/ui/components/Skeleton";
 import { useAddToCart, useCart } from "@/features/cart/ui/hooks/use-cart";
 import { errorMessage } from "@/lib/error-message";
 import { formatEth, mulEthByInt } from "@/shared/domain/eth";

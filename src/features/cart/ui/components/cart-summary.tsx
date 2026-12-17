@@ -1,5 +1,5 @@
 import { Link, useNavigate } from "@tanstack/react-router";
-import { Skeleton } from "@/components/ui/skeleton";
+import { Skeleton } from "@/shared/ui/components/Skeleton";
 import { useSession } from "@/features/auth/ui/hooks/use-session";
 import { errorMessage } from "@/lib/error-message";
 import { compareEth, formatEth } from "@/shared/domain/eth";

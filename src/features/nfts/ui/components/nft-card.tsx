@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { formatEth } from "@/shared/domain/eth";
 import type { Nft } from "../../domain/nft";
 import { isSoldOut } from "../../domain/nft-rules";
-import { Skeleton } from "@/components/ui/skeleton";
+import { Skeleton } from "@/shared/ui/components/Skeleton";
 
 export function NftCard({ nft, priority = false }: { nft: Nft; priority?: boolean }) {
   const soldOut = isSoldOut(nft);
