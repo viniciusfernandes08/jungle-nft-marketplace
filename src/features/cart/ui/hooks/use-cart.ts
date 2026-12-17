@@ -1,7 +1,8 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { container } from "@/app/container";
 import { useSession } from "@/features/auth/ui/hooks/use-session";
-import { cartItemCount, type CartItem } from "../../domain/cart";
+import { cartItemCount } from "@/features/cart/ui/helpers/cart-item-count";
+import { type CartItem } from "@/features/cart/domain/cart";
 
 export const cartKeys = {
   all: ["cart"] as const,
