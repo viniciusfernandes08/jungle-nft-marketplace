@@ -1,5 +1,5 @@
 import type { NetworkId } from "@/shared/domain/network";
-import type { CartRepository } from "../domain/cart-repository";
+import type { CartRepository } from "../domain/repositories/cart.repository";
 import type { CouponStatus, QuoteInput, QuoteRepository } from "../domain/quote";
 
 export const makeGetQuote = (repo: QuoteRepository) => (input: QuoteInput, signal?: AbortSignal) =>

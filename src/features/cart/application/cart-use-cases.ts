@@ -1,5 +1,5 @@
 import type { CartItem } from "../domain/cart";
-import type { CartRepository, GuestCartRepository } from "../domain/cart-repository";
+import type { CartRepository, GuestCartRepository } from "../domain/repositories/cart.repository";
 
 export const makeGetCart = (repo: CartRepository) => (signal?: AbortSignal) => repo.get(signal);
 export const makeAddCartItem = (repo: CartRepository) => (item: CartItem) => repo.addItem(item);

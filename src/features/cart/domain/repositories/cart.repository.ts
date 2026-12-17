@@ -1,4 +1,4 @@
-import type { Cart, CartItem } from "./cart";
+import type { Cart, CartItem } from "../cart";
 
 export interface CartRepository {
   get(signal?: AbortSignal): Promise<Cart>;

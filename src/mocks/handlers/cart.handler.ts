@@ -1,7 +1,7 @@
 import { http, HttpResponse } from "msw";
 import { z } from "zod";
 import type { Cart, CartItem } from "@/features/cart/domain/cart";
-import { mergeCartItems } from "@/features/cart/domain/cart-rules";
+import { mergeCartItems } from "@/features/cart/domain/helpers/merge-cart-items";
 import { MAX_QUANTITY_PER_ORDER, maxPurchasableQuantity } from "@/features/nfts/domain/nft-rules";
 import { ConflictCode } from "@/shared/domain/errors";
 import { getDb, saveDb, type MockDb } from "../db/store";

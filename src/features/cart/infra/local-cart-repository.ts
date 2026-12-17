@@ -1,6 +1,6 @@
 import type { Cart, CartItem } from "../domain/cart";
-import type { GuestCartRepository } from "../domain/cart-repository";
-import { mergeCartItems } from "../domain/cart-rules";
+import type { GuestCartRepository } from "../domain/repositories/cart.repository";
+import { mergeCartItems } from "../domain/helpers/merge-cart-items";
 import { MAX_QUANTITY_PER_ORDER } from "@/features/nfts/domain/nft-rules";
 
 const KEY = "kurio:guest-cart";

@@ -1,7 +1,7 @@
 import type { AxiosInstance } from "axios";
 import { request } from "@/shared/infra/map-http-error";
 import type { Cart } from "../domain/cart";
-import type { CartRepository } from "../domain/cart-repository";
+import type { CartRepository } from "../domain/repositories/cart.repository";
 
 export function createHttpCartRepository(client: AxiosInstance): CartRepository {
   return {

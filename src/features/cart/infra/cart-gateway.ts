@@ -1,4 +1,4 @@
-import type { CartRepository } from "../domain/cart-repository";
+import type { CartRepository } from "../domain/repositories/cart.repository";
 
 export function createCartGateway(options: {
   guest: CartRepository;
