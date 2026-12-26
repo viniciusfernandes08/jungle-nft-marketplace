@@ -3,7 +3,8 @@ import { useState } from "react";
 import { useAnnounce } from "@/components/announcer-context";
 import { Icon } from "@/components/icon";
 import { Skeleton } from "@/shared/ui/components/Skeleton";
-import { useAddToCart, useCart } from "@/features/cart/ui/hooks/use-cart";
+import { useAddToCart } from "@/features/cart/ui/hooks/use-add-to-cart";
+import { useCart } from "@/features/cart/ui/hooks/use-cart";
 import { errorMessage } from "@/lib/error-message";
 import { formatEth, mulEthByInt } from "@/shared/domain/eth";
 import type { Nft } from "../../../domain/nft";
@@ -116,7 +117,7 @@ function NftDetailContent({ nft }: { nft: Nft }) {
         <div className="grid lg:mt-4 lg:grid-cols-[100px_minmax(0,444px)_1fr] lg:gap-7">
           <NftGallery name={nft.name} images={nft.gallery} />
 
-          <div className="relative -mt-6 flex flex-col gap-4 rounded-t-[32px] bg-card px-5 pb-8 pt-6 lg:mt-0 lg:rounded-none lg:bg-transparent lg:p-0">
+          <div className="relative -mt-6 flex flex-col gap-4 rounded-t-4xl bg-card px-5 pb-8 pt-6 lg:mt-0 lg:rounded-none lg:bg-transparent lg:p-0">
             <div className="flex items-start justify-between gap-3">
               <h1 className="text-subheading font-bold lg:text-title">{nft.name}</h1>
               <p className="inline-flex shrink-0 items-center gap-1 rounded-full border border-hairline border-primary px-3 py-1 text-small font-bold lg:hidden">
@@ -181,7 +182,7 @@ function NftDetailContent({ nft }: { nft: Nft }) {
         <RelatedNfts nft={nft} />
       </div>
 
-      <div className="fixed inset-x-0 bottom-0 z-40 rounded-t-[32px] bg-card px-6 pb-[max(1rem,env(safe-area-inset-bottom))] pt-5 shadow-[0_-8px_24px_rgba(0,0,0,0.4)] lg:hidden">
+      <div className="fixed inset-x-0 bottom-0 z-40 rounded-t-4xl bg-card px-6 pb-[max(1rem,env(safe-area-inset-bottom))] pt-5 shadow-[0_-8px_24px_rgba(0,0,0,0.4)] lg:hidden">
         <div className="mb-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <span className="text-small text-muted-foreground">Qtd.</span>
@@ -222,15 +223,15 @@ function NftDetailSkeleton() {
       <div className="grid lg:mt-12 lg:grid-cols-[100px_minmax(0,444px)_1fr] lg:gap-7">
         <div className="hidden flex-col gap-4 lg:flex">
           {Array.from({ length: 4 }, (_, i) => (
-            <Skeleton key={i} className="size-[100px]" />
+            <Skeleton key={i} className="size-25" />
           ))}
         </div>
         <Skeleton className="aspect-square w-full" />
         <div className="mt-6 flex flex-col gap-4 lg:mt-0">
-          <Skeleton className="h-9 w-3/4 !rounded-sm" />
-          <Skeleton className="h-7 w-1/2 !rounded-sm" />
-          <Skeleton className="h-20 w-full !rounded-sm" />
-          <Skeleton className="h-8 w-2/3 !rounded-sm" />
+          <Skeleton className="h-9 w-3/4 rounded-sm!" />
+          <Skeleton className="h-7 w-1/2 rounded-sm!" />
+          <Skeleton className="h-20 w-full rounded-sm!" />
+          <Skeleton className="h-8 w-2/3 rounded-sm!" />
           <Skeleton className="h-11 w-full" />
         </div>
       </div>
