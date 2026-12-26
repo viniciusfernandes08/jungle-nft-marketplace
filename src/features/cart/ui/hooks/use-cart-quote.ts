@@ -1,7 +1,8 @@
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { container } from "@/app/container";
 import type { NetworkId } from "@/shared/domain/network";
-import { useCart, useCartScope } from "./use-cart";
+import { useCart } from "./use-cart";
+import { useCartScope } from "./use-cart-scope";
 
 export const quoteKeys = {
   all: ["quote"] as const,

@@ -1,19 +1,9 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { container } from "@/app/container";
-import { useSession } from "@/features/auth/ui/hooks/use-session";
 import { cartItemCount } from "@/features/cart/ui/helpers/cart-item-count";
+import { useCartScope } from "./use-cart-scope";
 import { type CartItem } from "@/features/cart/domain/cart";
-
-export const cartKeys = {
-  all: ["cart"] as const,
-  scope: (scope: string) => [...cartKeys.all, scope] as const,
-};
-
-export function useCartScope(): string | null {
-  const { data: session } = useSession();
-  if (session === undefined) return null;
-  return session?.user.id ?? "guest";
-}
+import { cartKeys } from "@/features/cart/ui/constants/cart-keys";
 
 export function useCart() {
   const scope = useCartScope();

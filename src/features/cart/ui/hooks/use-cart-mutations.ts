@@ -2,7 +2,8 @@ import { useMutation, useQueryClient, type QueryClient } from "@tanstack/react-q
 import { container } from "@/app/container";
 import { useAnnounce } from "@/components/announcer-context";
 import { sameCartLine, type Cart, type CartItem } from "../../domain/cart";
-import { cartKeys, useCartScope } from "./use-cart";
+import { cartKeys } from "@/features/cart/ui/constants/cart-keys";
+import { useCartScope } from "./use-cart-scope";
 
 const MUTATION_KEY = ["cart", "line"] as const;
 
