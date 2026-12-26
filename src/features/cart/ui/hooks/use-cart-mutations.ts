@@ -13,7 +13,7 @@ function settle(queryClient: QueryClient, key: readonly unknown[]) {
   }
 }
 
-function useCartKey() {
+export function useCartKey() {
   return cartKeys.scope(useCartScope() ?? "guest");
 }
 
@@ -64,25 +64,5 @@ export function useRemoveCartItem() {
       announce(`Não foi possível remover o item. ${error.message}`);
     },
     onSettled: () => settle(queryClient, key),
-  });
-}
-
-export function useApplyCoupon() {
-  const queryClient = useQueryClient();
-  const key = useCartKey();
-  return useMutation({
-    mutationFn: (code: string) => container.quote.applyCoupon(code),
-    onSuccess: ({ status }) => {
-      if (status === "applied") void queryClient.invalidateQueries({ queryKey: key });
-    },
-  });
-}
-
-export function useRemoveCoupon() {
-  const queryClient = useQueryClient();
-  const key = useCartKey();
-  return useMutation({
-    mutationFn: () => container.cart.setCoupon(undefined),
-    onSuccess: (cart) => queryClient.setQueryData(key, cart),
   });
 }

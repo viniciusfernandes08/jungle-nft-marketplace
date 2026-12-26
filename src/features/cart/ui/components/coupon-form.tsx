@@ -1,7 +1,8 @@
 import { useId, useState, type FormEvent } from "react";
 import { useAnnounce } from "@/components/announcer-context";
 import { couponErrorMessage, type CouponStatus } from "../../domain/quote";
-import { useApplyCoupon, useRemoveCoupon } from "../hooks/use-cart-mutations";
+import { useApplyCoupon } from "@/features/cart/ui/hooks/use-apply-coupon";
+import { useRemoveCoupon } from "@/features/cart/ui/hooks/use-remove-coupon";
 
 type Props = {
   appliedCode: string | undefined;
@@ -70,7 +71,7 @@ export function CouponForm({ appliedCode, appliedStatus }: Props) {
           aria-invalid={error ? true : undefined}
           aria-describedby={error ? errorId : undefined}
           autoComplete="off"
-          className="min-w-0 flex-1 rounded-l-lg border border-primary/30 bg-transparent px-4 py-3 text-micro outline-none placeholder:text-muted-foreground focus:border-primary aria-[invalid=true]:border-destructive lg:rounded-none"
+          className="min-w-0 flex-1 rounded-l-lg border border-primary/30 bg-transparent px-4 py-3 text-micro outline-none placeholder:text-muted-foreground focus:border-primary aria-invalid:border-destructive lg:rounded-none"
         />
         <button
           type="submit"
