@@ -6,7 +6,8 @@ import type { CartItem } from "../../domain/cart";
 import { useCartQuote } from "../hooks/use-cart-quote";
 import { useRemoveCartItem, useUpdateCartItem } from "../hooks/use-cart-mutations";
 import { useCart } from "../hooks/use-cart";
-import { CartListItem, CartRowsSkeleton, CartTableRow, type CartRowData } from "./cart-rows";
+import { CartListItem, CartRowsSkeleton, CartTableRow } from "./cart-rows";
+import type { CartRowData } from '@/features/cart/ui/types/cart-row-data.types'
 import { CartSummary } from "./cart-summary";
 import { SuggestedNfts } from "./suggested-nfts";
 
@@ -62,7 +63,7 @@ export function CartPage() {
     return (
       <div className={shell} aria-busy="true" aria-label="Carregando carrinho">
         {header}
-        <div className="mt-4 grid gap-8 lg:grid-cols-[minmax(0,1fr)_332px] lg:gap-[86px]">
+        <div className="mt-4 grid gap-8 lg:grid-cols-[minmax(0,1fr)_332px] lg:gap-21.5">
           <CartRowsSkeleton count={3} />
           <Skeleton className="hidden h-80 w-full lg:block" />
         </div>
@@ -154,7 +155,7 @@ export function CartPage() {
 
       <SuggestedNfts excludeIds={cart.items.map((i) => i.nftId)} />
 
-      <div className="fixed inset-x-0 bottom-0 z-40 max-h-[80svh] overflow-y-auto rounded-t-[32px] bg-card px-6 pb-[max(1rem,env(safe-area-inset-bottom))] pt-6 shadow-[0_-8px_24px_rgba(0,0,0,0.4)] lg:hidden">
+      <div className="fixed inset-x-0 bottom-0 z-40 max-h-[80svh] overflow-y-auto rounded-t-4xl bg-card px-6 pb-[max(1rem,env(safe-area-inset-bottom))] pt-6 shadow-[0_-8px_24px_rgba(0,0,0,0.4)] lg:hidden">
         {summary}
       </div>
     </div>

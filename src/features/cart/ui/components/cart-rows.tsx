@@ -4,9 +4,8 @@ import { QuantityStepper } from "@/features/nfts/ui/components/detail/quantity-s
 import { MAX_QUANTITY_PER_ORDER } from "@/features/nfts/domain/nft-rules";
 import { formatEth, mulEthByInt } from "@/shared/domain/eth";
 import type { CartItem } from "../../domain/cart";
-import { describeIssue, type QuoteIssue, type QuoteLine } from "../../domain/quote";
-
-export type CartRowData = { item: CartItem; line: QuoteLine; issue?: QuoteIssue };
+import type { CartRowData } from '@/features/cart/ui/types/cart-row-data.types'
+import { IssueNotice } from "./issue-notice";
 
 type RowProps = {
   row: CartRowData;
@@ -20,25 +19,6 @@ function maxFor({ item, line }: CartRowData) {
 }
 
 const lineTotal = ({ item, line }: CartRowData) => formatEth(mulEthByInt(line.unitPriceEth, item.quantity));
-
-function IssueNotice({ row, onQuantity }: { row: CartRowData; onQuantity: RowProps["onQuantity"] }) {
-  if (!row.issue) return null;
-  const canAdjust = row.issue.code === "INSUFFICIENT_STOCK" && row.line.available > 0;
-  return (
-    <p role="alert" className="mt-1 text-micro text-destructive">
-      {describeIssue(row.issue, row.line)}{" "}
-      {canAdjust && (
-        <button
-          type="button"
-          onClick={() => onQuantity(row.item, row.line.available)}
-          className="font-bold underline"
-        >
-          Ajustar para {row.line.available}
-        </button>
-      )}
-    </p>
-  );
-}
 
 function RemoveButton({ row, onRemove }: Pick<RowProps, "row" | "onRemove">) {
   return (
@@ -85,7 +65,7 @@ export function CartListItem({ row, onQuantity, onRemove }: RowProps) {
   const { item, line } = row;
   return (
     <li className="flex overflow-hidden rounded-lg bg-card">
-      <img src={line.imageUrl} alt="" width={100} height={100} loading="lazy" decoding="async" className="w-[100px] shrink-0 object-cover" />
+      <img src={line.imageUrl} alt="" width={100} height={100} loading="lazy" decoding="async" className="w-25 shrink-0 object-cover" />
       <div className="flex min-w-0 flex-1 flex-col gap-1 p-3">
         <p className="truncate text-small font-bold">{line.name}</p>
         <p className="text-small text-muted-foreground">Edição: {line.editionLabel}</p>
@@ -104,7 +84,7 @@ export function CartRowsSkeleton({ count }: { count: number }) {
   return (
     <div aria-hidden="true" className="flex flex-col gap-3">
       {Array.from({ length: Math.max(1, Math.min(count, 4)) }, (_, i) => (
-        <Skeleton key={i} className="h-[86px] w-full !rounded-lg lg:h-[70px] lg:!rounded-none" />
+        <Skeleton key={i} className="h-21.5 w-full rounded-lg! lg:h-17.5 lg:rounded-none!" />
       ))}
     </div>
   );
