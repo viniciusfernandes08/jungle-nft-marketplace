@@ -2,8 +2,7 @@ import { useMutation, useQueryClient, type QueryClient } from "@tanstack/react-q
 import { container } from "@/app/container";
 import { useAnnounce } from "@/components/announcer-context";
 import { sameCartLine, type Cart, type CartItem } from "../../domain/cart";
-import { cartKeys } from "@/features/cart/ui/constants/cart-keys";
-import { useCartScope } from "./use-cart-scope";
+import { useCartKey } from "./use-cart-key";
 
 const MUTATION_KEY = ["cart", "line"] as const;
 
@@ -11,10 +10,6 @@ function settle(queryClient: QueryClient, key: readonly unknown[]) {
   if (queryClient.isMutating({ mutationKey: MUTATION_KEY }) === 1) {
     void queryClient.invalidateQueries({ queryKey: key });
   }
-}
-
-export function useCartKey() {
-  return cartKeys.scope(useCartScope() ?? "guest");
 }
 
 export function useUpdateCartItem() {

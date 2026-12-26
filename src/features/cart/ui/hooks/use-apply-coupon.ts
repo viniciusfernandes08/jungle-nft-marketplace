@@ -1,5 +1,5 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { useCartKey } from "./use-cart-mutations";
+import { useCartKey } from "./use-cart-key";
 import { container } from "@/app/container";
 
 export function useApplyCoupon() {
